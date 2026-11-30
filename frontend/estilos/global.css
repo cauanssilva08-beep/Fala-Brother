@@ -1,0 +1,12 @@
+/*
+ * Índice dos estilos. A ORDEM IMPORTA: no CSS, a regra que vem depois vence.
+ * Não reordene estas linhas; um arquivo novo normalmente entra no fim.
+ */
+@import './base.css';
+@import './estrutura.css';
+@import './componentes.css';
+@import './atendimento.css';
+@import './paineis.css';
+@import './entrada-e-equipe.css';
+@import './conexoes.css';
+@import './anexos.css';

@@ -1,0 +1,27 @@
+/* ANEXOS: cartão de contato e arquivo que não carregou. */
+
+/* ---------------------------------------------------------------- */
+/* Anexos: contato e arquivo que não carregou                       */
+/* ---------------------------------------------------------------- */
+
+.cartao-contato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--r-md, 10px);
+  border: 1px solid var(--borda);
+  background: rgba(var(--acento-rgb), 0.05);
+  white-space: normal;
+}
+
+.anexo-indisponivel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: var(--r-md, 10px);
+  border: 1px dashed var(--borda);
+  color: var(--txt-2, inherit);
+  white-space: normal;
+}

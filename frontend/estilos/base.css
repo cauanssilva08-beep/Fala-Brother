@@ -1,0 +1,294 @@
+/* BASE: cores, temas claro e escuro, fonte e tipografia. */
+
+/* =================================================================
+   BROTHERHOOD CURSOS — sistema visual "Vitral"
+   Identidade Brotherhood: azul-marinho #27336B e dourado #C9A24B.
+
+   A ideia do Vitral: o fundo é um degradê profundo de marinho com brilhos
+   dourados, e tudo que fica por cima — menu, cartões, balões, barra — é
+   vidro fosco: superfície translúcida com desfoque do que está atrás.
+   Nenhum painel tem cor chapada; a cor vem do fundo atravessando o vidro.
+
+   O dourado é o acento do programa: menu ativo, botão principal, foco,
+   agente respondendo. O verde ficou reservado para o que chegou ao fim
+   bem — mensagem entregue, conversa resolvida. Em programa de atendimento,
+   verde tem significado, não é enfeite.
+
+   Dois temas trocáveis (data-tema="preto|claro"):
+   - preto: Vitral — vidro escuro sobre marinho profundo, acento dourado
+   - claro: Vitral claro — vidro branco sobre papel, acento marinho
+   O acento é sempre definido por --acento / --acento-rgb; o resto da paleta
+   deriva dele, então trocar o tema recolore o programa inteiro.
+   ================================================================= */
+
+/* Sora, hospedada junto com o programa (pasta public/fontes): o sistema
+   precisa abrir com a mesma cara mesmo sem internet. Peso variável. */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fontes/sora-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fontes/sora-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* -------- cores fixas da marca -------- */
+  --marinho: #27336b;
+  --dourado: #c9a24b;
+
+  /* -------- acento (padrão: tema preto = dourado claro) -------- */
+  --acento: #e9c773;
+  --acento-2: #f5d98f;
+  --acento-rgb: 233, 199, 115;
+  --acento-contraste: #1a1405;
+  --marca-ouro: #e9c773;
+
+  /* -------- o fundo: degradê + dois brilhos (ver body::before) -------- */
+  --fundo: #0e1338;
+  --fundo-degrade: linear-gradient(135deg, #0b1030 0%, #161c4b 45%, #0a0d22 100%);
+  --brilho-1: rgba(233, 199, 115, 0.22);
+  --brilho-2: rgba(96, 120, 230, 0.3);
+
+  /* -------- vidro: superfícies translúcidas, do mais fino ao mais denso --------
+     --preto é o "vidro escuro" dos campos de texto; as sup-N são vidro claro,
+     e --vidro-denso é o único quase opaco — para modal e avisos, que ficam
+     por cima de tudo e precisam ser lidos sem esforço. */
+  --preto: rgba(8, 10, 28, 0.45);
+  --sup-1: rgba(255, 255, 255, 0.04);
+  --sup-2: rgba(255, 255, 255, 0.07);
+  --sup-3: rgba(255, 255, 255, 0.11);
+  --sup-alto: rgba(255, 255, 255, 0.16);
+  --barra: rgba(255, 255, 255, 0.05);
+  --vidro-denso: rgba(22, 27, 64, 0.86);
+  --vidro-borda: rgba(255, 255, 255, 0.14);
+  --desfoque: 16px;
+
+  --borda: rgba(255, 255, 255, 0.12);
+  --borda-forte: rgba(255, 255, 255, 0.22);
+
+  --realce: rgba(255, 255, 255, 0.06);
+  --realce-2: rgba(255, 255, 255, 0.12);
+  --trilho: rgba(255, 255, 255, 0.14);
+
+  --txt: #f4f2fa;
+  --txt-2: #b9bbd0;
+  --txt-3: #8286a6;
+
+  --verde: #5edca0;
+  --verde-2: #7fe7b5;
+  --verde-fundo: rgba(94, 220, 160, 0.14);
+  --verde-fundo-2: rgba(94, 220, 160, 0.22);
+  --borda-verde: rgba(94, 220, 160, 0.35);
+
+  --vermelho: #ff7a82;
+  --vermelho-rgb: 255, 122, 130;
+  --vermelho-fundo: rgba(255, 122, 130, 0.14);
+  --amarelo: #f5b25f;
+  --amarelo-rgb: 245, 178, 95;
+  --amarelo-fundo: rgba(245, 178, 95, 0.14);
+  --laranja: #ff9d5c;
+  --laranja-rgb: 255, 157, 92;
+  --laranja-fundo: rgba(255, 157, 92, 0.14);
+  --azul: #7ed4f5;
+  --azul-rgb: 126, 212, 245;
+  --azul-fundo: rgba(126, 212, 245, 0.14);
+  --roxo: #c9a6f7;
+  --roxo-rgb: 201, 166, 247;
+  --roxo-fundo: rgba(201, 166, 247, 0.14);
+
+  --cortina: rgba(5, 7, 25, 0.62);
+
+  /* balões da conversa */
+  --balao-cliente: rgba(255, 255, 255, 0.09);
+  --balao-nosso: rgba(var(--acento-rgb), 0.18);
+
+  /* cantos grandes: vidro não tem quina */
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --sombra-alta: 0 28px 70px rgba(0, 0, 0, 0.5);
+
+  --topo: 46px;
+  --lateral: 246px;
+  --lista: 316px;
+
+  --fonte: 'Sora', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --fonte-titulo: 'Sora', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --fonte-mono: 'Cascadia Mono', 'Consolas', 'JetBrains Mono', ui-monospace, monospace;
+
+  --transicao: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+/* ------------ TEMA CLARO ("Vitral claro"): vidro branco sobre papel ------------ */
+:root[data-tema='claro'] {
+  --acento: #27336b;
+  --acento-2: #35437f;
+  --acento-rgb: 39, 51, 107;
+  --acento-contraste: #ffffff;
+  --marca-ouro: #b8902e;
+
+  --fundo: #eef0f6;
+  --fundo-degrade: linear-gradient(135deg, #f4f1ea 0%, #e8ebf6 50%, #f6f2e8 100%);
+  --brilho-1: rgba(201, 162, 75, 0.24);
+  --brilho-2: rgba(39, 51, 107, 0.14);
+
+  --preto: rgba(255, 255, 255, 0.6);
+  --sup-1: rgba(255, 255, 255, 0.4);
+  --sup-2: rgba(255, 255, 255, 0.56);
+  --sup-3: rgba(255, 255, 255, 0.72);
+  --sup-alto: rgba(255, 255, 255, 0.9);
+  --barra: rgba(255, 255, 255, 0.5);
+  --vidro-denso: rgba(255, 255, 255, 0.88);
+  --vidro-borda: rgba(39, 51, 107, 0.16);
+
+  --borda: rgba(39, 51, 107, 0.13);
+  --borda-forte: rgba(39, 51, 107, 0.24);
+
+  --realce: rgba(39, 51, 107, 0.05);
+  --realce-2: rgba(39, 51, 107, 0.1);
+  --trilho: rgba(39, 51, 107, 0.14);
+
+  --txt: #14182a;
+  --txt-2: #4a5068;
+  --txt-3: #797e92;
+
+  --verde: #0f8a58;
+  --verde-2: #16a86c;
+  --verde-fundo: rgba(15, 138, 88, 0.1);
+  --verde-fundo-2: rgba(15, 138, 88, 0.16);
+  --borda-verde: rgba(15, 138, 88, 0.32);
+
+  --vermelho: #c7343e;
+  --vermelho-rgb: 199, 52, 62;
+  --vermelho-fundo: rgba(199, 52, 62, 0.1);
+  --amarelo: #a2660a;
+  --amarelo-rgb: 162, 102, 10;
+  --amarelo-fundo: rgba(162, 102, 10, 0.12);
+  --laranja: #c2630f;
+  --laranja-rgb: 194, 99, 15;
+  --laranja-fundo: rgba(194, 99, 15, 0.12);
+  --azul: #0b6e8f;
+  --azul-rgb: 11, 110, 143;
+  --azul-fundo: rgba(11, 110, 143, 0.1);
+  --roxo: #6b3fb5;
+  --roxo-rgb: 107, 63, 181;
+  --roxo-fundo: rgba(107, 63, 181, 0.1);
+
+  --cortina: rgba(20, 24, 42, 0.42);
+
+  --balao-cliente: rgba(255, 255, 255, 0.72);
+  --balao-nosso: rgba(39, 51, 107, 0.1);
+
+  --sombra: 0 10px 30px rgba(39, 51, 107, 0.12);
+  --sombra-alta: 0 28px 70px rgba(39, 51, 107, 0.22);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
+}
+
+body {
+  background: var(--fundo-degrade), var(--fundo);
+  color: var(--txt);
+  font-family: var(--fonte);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* os brilhos do vitral: dourado no alto à direita, azul no pé à esquerda.
+   É isso que o vidro fosco desfoca — sem eles, o vidro seria só cinza. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(640px 460px at 88% 6%, var(--brilho-1), transparent 65%),
+    radial-gradient(760px 520px at 6% 100%, var(--brilho-2), transparent 65%),
+    radial-gradient(420px 300px at 50% 55%, rgba(var(--acento-rgb), 0.06), transparent 70%);
+}
+
+/* ---------------------------------------------------------------- */
+/* Tipografia                                                        */
+/* ---------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 16px;
+}
+
+.rotulo {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.positivo {
+  color: var(--verde);
+}
+.negativo {
+  color: var(--vermelho);
+}
+.neutro {
+  color: var(--txt-2);
+}
+.esmaecido {
+  color: var(--txt-3);
+}
+

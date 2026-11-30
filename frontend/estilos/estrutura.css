@@ -1,0 +1,305 @@
+/* ESTRUTURA: barra de título, menu lateral e área de conteúdo. */
+
+/* ---------------------------------------------------------------- */
+/* Barra de título                                                   */
+/* ---------------------------------------------------------------- */
+
+/* a barra é a primeira lâmina de vidro: o fundo passa por ela desfocado */
+.barra-titulo {
+  height: var(--topo);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--barra);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto;
+}
+
+.barra-titulo .marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  color: var(--txt);
+  white-space: nowrap;
+}
+
+.barra-titulo .marca .cursos {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--marca-ouro);
+  letter-spacing: 0.26em;
+}
+
+.barra-titulo .sub {
+  font-family: var(--fonte-titulo);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+}
+
+.barra-titulo .separador {
+  width: 1px;
+  height: 18px;
+  background: var(--borda-forte);
+}
+
+/* ---------------------------------------------------------------- */
+/* Estrutura                                                         */
+/* ---------------------------------------------------------------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.corpo {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* o menu é uma lâmina solta: não encosta nas bordas da janela */
+.lateral {
+  width: var(--lateral);
+  flex: 0 0 var(--lateral);
+  margin: 10px 0 10px 10px;
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--r-lg);
+  background: var(--sup-1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 10px;
+  gap: 1px;
+  overflow-y: auto;
+}
+
+/* ------- cartão do canal no topo do menu -------
+   O estado do WhatsApp é a primeira coisa que precisa ser vista: se o
+   canal caiu, nada mais nesta tela importa. */
+
+.canal-lateral {
+  flex: 0 0 auto;
+  border: 1px solid rgba(var(--acento-rgb), 0.26);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background:
+    radial-gradient(320px 120px at 100% 0%, rgba(var(--acento-rgb), 0.14), transparent 72%),
+    var(--sup-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.canal-lateral::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--acento), rgba(var(--acento-rgb), 0.1));
+}
+
+.canal-lateral .titulo {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+
+.canal-lateral .numero {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.canal-lateral .rodape {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--borda);
+  font-size: 11.5px;
+  color: var(--txt-3);
+}
+
+/* ------- grupos e itens do menu ------- */
+
+.lateral .grupo {
+  flex: 0 0 auto;
+  padding: 13px 10px 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lateral .grupo::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--borda);
+}
+
+.item-menu {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 11px;
+  border-radius: var(--r);
+  color: var(--txt-2);
+  cursor: pointer;
+  border: 0;
+  transition: var(--transicao);
+  font-size: 13.5px;
+  font-weight: 500;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.item-menu .icone {
+  width: 18px;
+  display: grid;
+  place-items: center;
+  opacity: 0.7;
+  flex: 0 0 18px;
+  transition: var(--transicao);
+}
+
+.item-menu:hover {
+  color: var(--txt);
+  background: var(--realce);
+}
+
+.item-menu:hover .icone {
+  opacity: 1;
+}
+
+/* item ativo: um anel dourado fino em volta do vidro, ícone dourado */
+.item-menu.ativo {
+  color: var(--txt);
+  background: var(--realce-2);
+  box-shadow: inset 0 0 0 1px rgba(var(--acento-rgb), 0.42);
+  font-weight: 600;
+}
+
+.item-menu.ativo .icone {
+  opacity: 1;
+  color: var(--acento);
+}
+
+/* Foco: só aparece na navegação por teclado. */
+.item-menu:focus,
+.btn:focus,
+.btn-icone:focus,
+.opcoes button:focus {
+  outline: none;
+}
+
+.item-menu:focus-visible,
+.btn:focus-visible,
+.btn-icone:focus-visible,
+.opcoes button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.item-menu .selo {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--realce-2);
+  color: var(--txt-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-menu.ativo .selo {
+  background: rgba(var(--acento-rgb), 0.2);
+  color: var(--acento);
+}
+
+.item-menu .selo.urgente {
+  background: var(--vermelho-fundo);
+  color: var(--vermelho);
+}
+
+.rodape-lateral {
+  flex: 0 0 auto;
+  padding: 12px 4px 4px;
+  font-size: 10.5px;
+  color: var(--txt-3);
+  line-height: 1.7;
+  border-top: 1px solid var(--borda);
+  margin-top: 8px;
+}
+
+.rodape-lateral .nome {
+  color: var(--txt-2);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- */
+/* Conteúdo                                                          */
+/* ---------------------------------------------------------------- */
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 26px 30px 64px;
+}
+
+/* telas de conversa preenchem a altura toda, sem rolagem externa; o painel
+   de atendimento flutua com a mesma folga do menu */
+.conteudo.cheio {
+  overflow: hidden;
+  padding: 10px;
+  display: flex;
+}
+
+.conteudo-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--borda);
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.conteudo-cabecalho p {
+  color: var(--txt-2);
+  font-size: 13.5px;
+  margin-top: 7px;
+  max-width: 660px;
+  line-height: 1.55;
+}
+

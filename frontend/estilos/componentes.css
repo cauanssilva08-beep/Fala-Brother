@@ -1,0 +1,488 @@
+/* COMPONENTES: cartões, botões, formulários e etiquetas. */
+
+/* ---------------------------------------------------------------- */
+/* Cartões                                                           */
+/* ---------------------------------------------------------------- */
+
+/* cartão = lâmina de vidro: translúcido, desfocando o fundo, com sombra
+   curta para descolar da superfície */
+.cartao {
+  background: var(--sup-2);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--r-lg);
+  padding: 17px 19px;
+  position: relative;
+  backdrop-filter: blur(var(--desfoque));
+  -webkit-backdrop-filter: blur(var(--desfoque));
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+}
+
+.cartao.clicavel {
+  cursor: pointer;
+}
+.cartao.clicavel:hover {
+  border-color: rgba(var(--acento-rgb), 0.4);
+  background: var(--sup-3);
+}
+
+.cartao-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.cartao-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--txt-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* KPI: número grande é o que se lê de longe, o rótulo é só legenda.
+   Sem a barrinha lateral do tema antigo — no vidro, o estado se mostra
+   pela cor que atravessa o cartão (dourado = destaque, vermelho = alerta). */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  background: var(--sup-2);
+  border: 1px solid var(--vidro-borda);
+  backdrop-filter: blur(var(--desfoque));
+  -webkit-backdrop-filter: blur(var(--desfoque));
+  box-shadow: var(--sombra);
+  min-height: 112px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transicao);
+}
+
+.kpi:hover {
+  border-color: var(--borda-forte);
+}
+
+.kpi .valor {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(21px, 2vw, 31px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+}
+
+.kpi .rodape {
+  font-size: 11.5px;
+  color: var(--txt-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kpi.destaque {
+  border-color: rgba(var(--acento-rgb), 0.38);
+  background:
+    radial-gradient(440px 150px at 100% 0%, rgba(var(--acento-rgb), 0.18), transparent 72%),
+    var(--sup-3);
+}
+.kpi.destaque::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--acento), transparent 65%);
+  opacity: 0.7;
+}
+
+.kpi.alerta {
+  border-color: rgba(var(--vermelho-rgb), 0.35);
+  background:
+    radial-gradient(440px 150px at 100% 0%, rgba(var(--vermelho-rgb), 0.16), transparent 72%),
+    var(--sup-3);
+}
+.kpi.alerta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--vermelho), transparent 65%);
+  opacity: 0.7;
+}
+
+/* grades */
+.grade {
+  display: grid;
+  gap: 14px;
+}
+.g2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.g4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.g5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.g-2-1 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+@media (max-width: 1320px) {
+  .g5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1180px) {
+  .g5,
+  .g4,
+  .g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .g-2-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Botões                                                            */
+/* ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--r);
+  border: 1px solid var(--borda-forte);
+  background: var(--sup-3);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: var(--transicao);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--sup-alto);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* botão principal: dourado chapado, texto escuro. É a única peça
+   totalmente preenchida da tela — por isso o olho vai direto nela. */
+.btn.primario {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-contraste);
+  font-weight: 650;
+}
+
+.btn.primario:hover {
+  background: var(--acento-2);
+  border-color: var(--acento-2);
+  box-shadow: 0 4px 18px rgba(var(--acento-rgb), 0.28);
+}
+
+.btn.fantasma {
+  background: transparent;
+  border-color: var(--borda);
+  color: var(--txt-2);
+}
+.btn.fantasma:hover {
+  color: var(--txt);
+  border-color: var(--borda-forte);
+  background: var(--realce);
+}
+
+.btn.perigo {
+  background: transparent;
+  border-color: rgba(var(--vermelho-rgb), 0.38);
+  color: var(--vermelho);
+}
+.btn.perigo:hover {
+  background: var(--vermelho-fundo);
+}
+
+.btn.pequeno {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.btn-icone {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--txt-3);
+  cursor: pointer;
+  transition: var(--transicao);
+  font-family: inherit;
+}
+
+.btn-icone:hover {
+  background: var(--realce-2);
+  color: var(--acento);
+}
+
+.btn-icone.perigo:hover {
+  background: var(--vermelho-fundo);
+  color: var(--vermelho);
+}
+
+/* ---------------------------------------------------------------- */
+/* Formulários                                                       */
+/* ---------------------------------------------------------------- */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo > label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+
+.campo .dica {
+  font-size: 11.5px;
+  color: var(--txt-3);
+  line-height: 1.45;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--r);
+  border: 1px solid var(--borda);
+  background: var(--preto);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 13.5px;
+  transition: var(--transicao);
+}
+
+textarea {
+  height: auto;
+  min-height: 72px;
+  padding: 9px 11px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+textarea.instrucoes {
+  min-height: 260px;
+  font-family: var(--fonte-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+textarea.instrucoes-secao {
+  min-height: 140px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(var(--acento-rgb), 0.18);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--txt-3);
+}
+
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--txt-3) 50%),
+    linear-gradient(135deg, var(--txt-3) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 15px,
+    calc(100% - 11px) 15px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+}
+
+.linha-form {
+  display: grid;
+  gap: 12px;
+}
+
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--txt-2);
+}
+
+.interruptor input {
+  width: auto;
+  height: auto;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+
+.opcoes {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--preto);
+  border: 1px solid var(--borda);
+  border-radius: var(--r);
+  padding: 3px;
+}
+
+.opcoes button {
+  background: none;
+  border: 0;
+  color: var(--txt-3);
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: var(--transicao);
+  font-size: 12.5px;
+  font-family: inherit;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.opcoes button:hover {
+  color: var(--txt);
+  background: var(--realce-2);
+}
+
+.opcoes button.ativo {
+  background: var(--sup-alto);
+  color: var(--acento);
+  font-weight: 650;
+}
+
+.opcoes.compacta {
+  padding: 2px;
+}
+
+.opcoes.compacta button {
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.audio-mensagem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ---------------------------------------------------------------- */
+/* Etiquetas                                                         */
+/* ---------------------------------------------------------------- */
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--r-sm);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--realce-2);
+  color: var(--txt-2);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  /* algumas etiquetas são botões (remover, adicionar) — o resto do app não reseta <button> globalmente */
+  font-family: inherit;
+  cursor: default;
+}
+
+button.etiqueta {
+  cursor: pointer;
+}
+
+.etiqueta.verde {
+  background: var(--verde-fundo);
+  color: var(--verde);
+  border-color: var(--borda-verde);
+}
+.etiqueta.vermelha {
+  background: var(--vermelho-fundo);
+  color: var(--vermelho);
+  border-color: rgba(var(--vermelho-rgb), 0.3);
+}
+.etiqueta.amarela {
+  background: var(--amarelo-fundo);
+  color: var(--amarelo);
+  border-color: rgba(var(--amarelo-rgb), 0.3);
+}
+.etiqueta.azul {
+  background: var(--azul-fundo);
+  color: var(--azul);
+  border-color: rgba(var(--azul-rgb), 0.3);
+}
+.etiqueta.laranja {
+  background: var(--laranja-fundo);
+  color: var(--laranja);
+  border-color: rgba(var(--laranja-rgb), 0.3);
+}
+.etiqueta.roxa {
+  background: var(--roxo-fundo);
+  color: var(--roxo);
+  border-color: rgba(var(--roxo-rgb), 0.3);
+}
+.etiqueta.dourada {
+  background: rgba(var(--acento-rgb), 0.16);
+  color: var(--acento);
+  border-color: rgba(var(--acento-rgb), 0.34);
+}
+
+.ponto-estado {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 7px;
+}
+

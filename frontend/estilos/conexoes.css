@@ -1,0 +1,182 @@
+/* CONEXÕES: números de WhatsApp por QR Code e sincronização. */
+
+/* ---------------------------------------------------------------- */
+/* Conexões (números de WhatsApp por QR Code)                        */
+/* ---------------------------------------------------------------- */
+
+/* o aviso de que é a API não oficial: sempre à vista, mas sem gritar */
+.nota-conexao {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--txt-2);
+  background: var(--amarelo-fundo);
+  border: 1px solid rgba(var(--amarelo-rgb), 0.3);
+  border-radius: var(--r);
+  padding: 11px 15px;
+  margin-bottom: 18px;
+}
+
+.nota-conexao strong {
+  color: var(--txt);
+  font-weight: 600;
+}
+
+.conexao {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* o cartão que mostra o QR ocupa a linha toda: QR de um lado, passos do outro */
+.conexao.larga {
+  grid-column: 1 / -1;
+}
+
+.conexao-topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+/* o nome tem direito a um pedaço mínimo; se não couber ao lado da etiqueta, ela desce */
+.conexao-topo > .crescer {
+  flex: 1 1 130px;
+}
+
+.conexao-icone {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--realce-2);
+  color: var(--acento);
+}
+
+.conexao-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.conexao-numero {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  color: var(--txt-3);
+  margin-top: 1px;
+}
+
+.conexao-corpo {
+  margin-top: 15px;
+  flex: 1;
+}
+
+.conexao-qr {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* o QR do WhatsApp fica no tamanho em que foi desenhado (módulos de pixel
+   inteiro, nítidos); só encolhe se a tela for estreita demais */
+img.qr-whatsapp {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 6px;
+}
+
+.conexao-qr .pareamento-qr {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.conexao-qr .pareamento-passos {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.conexao-aviso {
+  font-size: 12.5px;
+  color: var(--txt-2);
+  background: var(--realce);
+  border: 1px solid var(--borda);
+  border-radius: var(--r);
+  padding: 9px 12px;
+  line-height: 1.5;
+}
+
+.conexao-motivo {
+  font-size: 12.5px;
+  color: var(--vermelho);
+  background: var(--vermelho-fundo);
+  border: 1px solid rgba(var(--vermelho-rgb), 0.32);
+  border-radius: var(--r);
+  padding: 9px 12px;
+  line-height: 1.5;
+}
+
+.conexao-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid var(--borda);
+}
+
+.par-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.par-linha span {
+  color: var(--txt-3);
+}
+
+/* ---------------------------------------------------------------- */
+/* Sincronização do histórico e nomes de contato                     */
+/* ---------------------------------------------------------------- */
+
+.conexao-sinc {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+  border-radius: var(--r);
+  padding: 8px 11px;
+  background: var(--realce);
+  border: 1px solid var(--borda);
+  color: var(--txt-2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.conexao-sinc.ok {
+  background: var(--verde-fundo);
+  border-color: var(--borda-verde);
+  color: var(--verde);
+}
+
+.conexao-sinc.aviso {
+  background: var(--amarelo-fundo);
+  border-color: rgba(var(--amarelo-rgb), 0.3);
+  color: var(--txt-2);
+}
+
+/* o nome do perfil acompanha o número, apagado: a pessoa não está na agenda */
+.conversa-item .nome .perfil,
+.conversa-topo .nome .perfil {
+  font-family: var(--fonte);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--txt-3);
+}
+

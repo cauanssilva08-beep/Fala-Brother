@@ -1,0 +1,434 @@
+/* ENTRADA E EQUIPE: abertura, login, equipe e verificação em duas etapas. */
+
+/* ---------------------------------------------------------------- */
+/* Abertura da marca                                                 */
+/* ---------------------------------------------------------------- */
+
+.splash {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.splash-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.splash-nome span {
+  font-size: 11px;
+  color: var(--marca-ouro);
+  letter-spacing: 0.36em;
+}
+
+.splash-barra {
+  width: 168px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--trilho);
+  overflow: hidden;
+}
+
+.splash-barra > i {
+  display: block;
+  height: 100%;
+  width: 42%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--acento), transparent);
+  animation: splashCarga 1.1s infinite ease-in-out;
+}
+
+@keyframes splashCarga {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Entrada (login e primeiro acesso)                                 */
+/* ---------------------------------------------------------------- */
+
+.login {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 32px 16px;
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+}
+
+/* Centrar com margem automática, não com justify-content: quando o conteúdo
+   é mais alto que a tela (o cartão do QR é), o justify-content corta o topo
+   e a rolagem não alcança o que passou do limite. A margem automática
+   centra quando sobra espaço e vira zero quando falta. */
+.login > :first-child {
+  margin-top: auto;
+}
+
+.login > :last-child {
+  margin-bottom: auto;
+}
+
+.login-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.login-marca svg {
+  margin-bottom: 8px;
+  filter: drop-shadow(0 8px 22px rgba(var(--acento-rgb), 0.25));
+}
+
+.login-nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  font-size: 16px;
+}
+
+.login-nome span {
+  color: var(--marca-ouro);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  margin-left: 7px;
+}
+
+.login-sub {
+  font-size: 11px;
+  color: var(--txt-2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.login-frase {
+  font-size: 12.5px;
+  color: var(--txt-3);
+  margin-top: 2px;
+}
+
+/* o cartão de entrada é a lâmina mais densa depois do modal: precisa ser
+   lido de primeira, por quem ainda nem entrou */
+.login-cartao {
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+  background: var(--sup-2);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--r-xl);
+  padding: 26px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--sombra-alta);
+}
+
+.login-cartao h2 {
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.login-desc {
+  font-size: 12.5px;
+  color: var(--txt-2);
+  margin-top: -8px;
+  line-height: 1.5;
+}
+
+.login-cartao input {
+  height: 38px;
+}
+
+.login-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.login-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--acento);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-link:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.login-nota {
+  font-size: 12px;
+  color: var(--txt-2);
+  background: var(--realce);
+  border: 1px solid var(--borda);
+  border-radius: var(--r);
+  padding: 8px 11px;
+  line-height: 1.5;
+}
+
+.login-erro {
+  font-size: 12.5px;
+  color: var(--vermelho);
+  background: var(--vermelho-fundo);
+  border: 1px solid rgba(var(--vermelho-rgb), 0.32);
+  border-radius: var(--r);
+  padding: 8px 11px;
+  line-height: 1.5;
+}
+
+.login-botao {
+  height: 40px;
+  font-size: 13.5px;
+  box-shadow: 0 0 26px rgba(var(--acento-rgb), 0.3);
+}
+
+.login-rodape {
+  font-size: 11px;
+  color: var(--txt-3);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- */
+/* Quem está logado (pé do menu) e a equipe (Ajustes)                */
+/* ---------------------------------------------------------------- */
+
+.quem-esta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--borda);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.quem-esta .nome {
+  font-size: 12px;
+}
+
+.equipe {
+  display: flex;
+  flex-direction: column;
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.pessoa:last-child {
+  border-bottom: 0;
+}
+
+.pessoa .nome {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pessoa .email {
+  font-size: 11.5px;
+  color: var(--txt-3);
+}
+
+.pessoa select {
+  width: auto;
+  height: 30px;
+  font-size: 12px;
+}
+
+.btn-icone:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- */
+/* Verificação em duas etapas                                        */
+/* ---------------------------------------------------------------- */
+
+.login-cartao.largo {
+  max-width: 580px;
+}
+
+/* o código: seis números grandes, espaçados, centralizados — é a única
+   coisa que a pessoa precisa olhar nesta tela */
+input.campo-codigo {
+  height: 54px;
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  /* o espaçamento entre letras também afasta o último número da borda;
+     o padding à esquerda compensa e mantém o texto de fato no centro */
+  padding: 0 0 0 0.32em;
+}
+
+input.campo-codigo::placeholder {
+  letter-spacing: 0.32em;
+  font-weight: 400;
+}
+
+.pareamento {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+/* o QR é sempre escuro sobre branco, nos dois temas: câmera não lê QR invertido */
+.pareamento-qr {
+  background: #ffffff;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--r-lg);
+  padding: 8px;
+  box-shadow: var(--sombra);
+  line-height: 0;
+}
+
+.pareamento-qr img {
+  display: block;
+  border-radius: 6px;
+}
+
+.pareamento-carregando {
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #797e92;
+}
+
+.pareamento-passos {
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--txt-2);
+}
+
+.pareamento-passos strong {
+  color: var(--txt);
+  font-weight: 600;
+}
+
+.pareamento-chave summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--acento);
+  width: fit-content;
+}
+
+.pareamento-chave summary:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.pareamento-chave[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chave {
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  background: var(--preto);
+  border: 1px solid var(--borda);
+  border-radius: var(--r);
+  padding: 8px 11px;
+  word-break: break-all;
+  user-select: all;
+}
+
+.codigos-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.codigos-grade code {
+  font-family: var(--fonte-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  background: var(--preto);
+  border: 1px solid var(--borda);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  user-select: all;
+}
+
+/* na lista da equipe, os botões descem para uma segunda linha */
+.pessoa {
+  flex-wrap: wrap;
+}
+
+.pessoa-acoes {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 36px;
+}
+
+.duas-etapas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.duas-etapas-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+@media (max-width: 560px) {
+  .pareamento {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}
+

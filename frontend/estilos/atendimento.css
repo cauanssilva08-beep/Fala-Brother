@@ -1,0 +1,635 @@
+/* ATENDIMENTO: lista de conversas, conversa, balões, envio e ficha. */
+
+/* ---------------------------------------------------------------- */
+/* ATENDIMENTO — lista de conversas + conversa                       */
+/* ---------------------------------------------------------------- */
+
+/* o atendimento inteiro é uma lâmina de vidro solta, como o menu.
+   Sem desfoque aqui de propósito: o modal de simulação nasce dentro deste
+   bloco, e backdrop-filter num ancestral prende o position:fixed dele.
+   O desfoque fica nas lâminas internas (lista, cabeçalho, ficha, envio). */
+.atendimento {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--r-lg);
+  background: var(--sup-1);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+/* ------------------------- lista ------------------------- */
+
+.lista-conversas {
+  width: var(--lista);
+  flex: 0 0 var(--lista);
+  border-right: 1px solid var(--borda);
+  background: var(--sup-1);
+  backdrop-filter: blur(var(--desfoque));
+  -webkit-backdrop-filter: blur(var(--desfoque));
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lista-topo {
+  padding: 13px 14px 11px;
+  border-bottom: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.busca {
+  position: relative;
+}
+
+.busca input {
+  height: 32px;
+  padding-left: 32px;
+  font-size: 13px;
+}
+
+.busca .lupa {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--txt-3);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.filtros {
+  display: flex;
+  gap: 2px;
+}
+
+.filtros button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--txt-3);
+  padding: 2px 2px 7px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transicao);
+}
+
+.filtros button:hover {
+  color: var(--txt);
+}
+
+.filtros button .num {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--txt);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.filtros button .rotulo-filtro {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.filtros button.ativo {
+  color: var(--acento);
+  border-bottom-color: var(--acento);
+}
+
+.rolagem-conversas {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.conversa-item {
+  display: flex;
+  gap: 11px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--borda);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background 120ms;
+  width: 100%;
+  background: none;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+
+.conversa-item:hover {
+  background: var(--realce);
+}
+
+.conversa-item.ativa {
+  background: var(--realce-2);
+  border-left-color: var(--acento);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--fonte-titulo);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--acento-contraste);
+  background: linear-gradient(135deg, var(--acento-2), var(--acento));
+  position: relative;
+  letter-spacing: 0.02em;
+}
+
+.avatar.pequeno {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  font-size: 10.5px;
+}
+
+/* o avatar na lista de conversas, com o estado dela num pontinho no canto */
+.avatar-estado {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.ponto-estado-avatar {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--sup-1);
+}
+
+.conversa-item .meio {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.conversa-item .nome {
+  font-weight: 600;
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversa-item .previa {
+  font-size: 12.5px;
+  color: var(--txt-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversa-item .previa .quem {
+  color: var(--txt-2);
+  font-weight: 600;
+}
+
+.conversa-item .direita {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.conversa-item .hora {
+  font-size: 10.5px;
+  color: var(--txt-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* quantas mensagens tem a conversa, ao todo — desde que essa conta começou a ser guardada */
+.contagem-mensagens {
+  font-size: 10.5px;
+  color: var(--txt-3);
+  background: var(--realce);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bolha-nao-lidas {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--acento-contraste);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------- conversa ------------------------- */
+
+.conversa {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.conversa-topo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--sup-1);
+  backdrop-filter: blur(var(--desfoque));
+  -webkit-backdrop-filter: blur(var(--desfoque));
+  position: relative;
+}
+
+.conversa-topo .dados {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversa-topo .nome {
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.conversa-topo .sob {
+  font-size: 11.5px;
+  color: var(--txt-3);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+.mensagens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 22px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.separador-dia {
+  align-self: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  background: var(--realce-2);
+  border: 1px solid var(--borda);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin: 10px 0 4px;
+}
+
+/* balões também são vidro: desfocam o que passa por trás deles */
+.balao {
+  max-width: min(560px, 72%);
+  padding: 9px 13px 7px;
+  border-radius: var(--r-lg);
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  position: relative;
+  border: 1px solid transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.balao.cliente {
+  align-self: flex-start;
+  background: var(--balao-cliente);
+  border-color: var(--borda);
+  border-bottom-left-radius: 4px;
+}
+
+.balao.nosso {
+  align-self: flex-end;
+  background: var(--balao-nosso);
+  border-color: rgba(var(--acento-rgb), 0.3);
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 0 24px rgba(var(--acento-rgb), 0.1);
+}
+
+.balao .quem {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.balao.atendente .quem {
+  color: var(--verde);
+}
+
+.balao.atendente {
+  border-color: var(--borda-verde);
+  background: var(--verde-fundo);
+}
+
+/* figurinha: no WhatsApp de verdade ela não tem bolha nem fundo, só a imagem */
+.balao.sem-moldura {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.balao .rodape-balao {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--txt-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.balao .rodape-balao .falha {
+  color: var(--vermelho);
+  font-weight: 600;
+}
+
+.balao .rodape-balao .entregue {
+  color: var(--verde);
+}
+
+/* aviso de sistema: não é fala de ninguém, então não é balão */
+.aviso-sistema {
+  align-self: center;
+  max-width: 78%;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--txt-3);
+  background: var(--realce);
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--r);
+  padding: 6px 13px;
+  line-height: 1.5;
+}
+
+.aviso-sistema.erro {
+  color: var(--vermelho);
+  border-color: rgba(var(--vermelho-rgb), 0.32);
+  background: var(--vermelho-fundo);
+  border-style: solid;
+}
+
+.aviso-sistema.transferencia {
+  color: var(--amarelo);
+  border-color: rgba(var(--amarelo-rgb), 0.32);
+  background: var(--amarelo-fundo);
+  border-style: solid;
+}
+
+.digitando {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--txt-3);
+  padding: 4px 2px;
+}
+
+.digitando i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--acento);
+  animation: pulsoDigitando 1.1s infinite ease-in-out;
+}
+.digitando i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.digitando i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes pulsoDigitando {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* ------------------------- caixa de envio ------------------------- */
+
+.caixa-envio {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--borda);
+  background: var(--sup-1);
+  backdrop-filter: blur(var(--desfoque));
+  -webkit-backdrop-filter: blur(var(--desfoque));
+  padding: 11px 16px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.caixa-envio .aviso-ia {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--txt-3);
+  padding: 7px 11px;
+  border-radius: var(--r);
+  background: rgba(var(--acento-rgb), 0.08);
+  border: 1px solid rgba(var(--acento-rgb), 0.2);
+}
+
+.caixa-envio .linha {
+  display: flex;
+  gap: 9px;
+  align-items: flex-end;
+}
+
+.caixa-envio textarea {
+  min-height: 40px;
+  max-height: 160px;
+  border-radius: var(--r-lg);
+}
+
+.gravando-audio {
+  align-items: center !important;
+  padding: 9px 14px;
+  border-radius: var(--r-lg);
+  background: var(--vermelho-fundo);
+  border: 1px solid rgba(var(--vermelho-rgb), 0.3);
+}
+
+.ponto-gravando {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  animation: pulsar 900ms infinite;
+}
+
+.enviar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--acento);
+  color: var(--acento-contraste);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(var(--acento-rgb), 0.3);
+  transition: var(--transicao);
+}
+
+.enviar:hover:not(:disabled) {
+  background: var(--acento-2);
+  box-shadow: 0 0 28px rgba(var(--acento-rgb), 0.45);
+}
+
+.enviar:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ------------------------- ficha lateral ------------------------- */
+
+.ficha {
+  width: 268px;
+  flex: 0 0 268px;
+  border-left: 1px solid var(--borda);
+  background: var(--sup-1);
+  backdrop-filter: blur(var(--desfoque));
+  -webkit-backdrop-filter: blur(var(--desfoque));
+  overflow-y: auto;
+  padding: 16px 16px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ficha-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.avatar-estado.grande .avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 22px;
+}
+
+.ficha-nome {
+  background: none;
+  border: none;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--txt);
+  width: 100%;
+  padding: 2px 4px;
+  border-radius: var(--r-sm);
+}
+
+.ficha-nome:hover,
+.ficha-nome:focus {
+  background: var(--realce);
+  outline: none;
+}
+
+.ficha-telefone {
+  font-size: 12.5px;
+  color: var(--txt-2);
+}
+
+.ficha .bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ficha .bloco > .rotulo {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.ficha .par {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.ficha .par span {
+  color: var(--txt-3);
+}
+
+.ficha .par strong {
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+@media (max-width: 1420px) {
+  .ficha {
+    display: none;
+  }
+}
+
